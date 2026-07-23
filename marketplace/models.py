@@ -14,7 +14,7 @@ class ContractorProfile(models.Model):
     company_name = models.CharField(max_length=150, blank=True, null=True)
     location = models.CharField(max_length=100, blank=True, null=True)
     years_of_experience = models.IntegerField(default=0, blank=True, null=True)
-    about = models.CharField(blank=True, null=True)
+    about = models.TextField(blank=True, null=True)
 
 class Category(models.Model):
     name = models.CharField(max_length = 100, unique= True)
