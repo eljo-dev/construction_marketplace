@@ -1,0 +1,10 @@
+<h1>All Contractors</h1>
+{%for contractor in contractors%}
+<p>{{contractor.company_name}}</p>
+<p>{{contractor.location}}</p>
+<p>{{contractor.years_of_experience}}</p>
+<p>{{contractor.about}}</p>
+<a href="{% url 'profile_detail' contractor.id %}">View Profile</a>
+{%empty%}
+<p>No contractor profiles found.</p>
+{%endfor%}
