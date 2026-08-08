@@ -2,6 +2,17 @@ from django.shortcuts import render, redirect, get_object_or_404
 from .models import ContractorProfile
 from .forms import ContractorProfileForm
 from django.contrib.auth.decorators import login_required
+from django.contrib.auth.forms import UserCreationForm
+
+def register(request):
+    if request.method == 'POST':
+        form = UserCreationForm(request.POST)
+        if form.is_valid():
+            form.save()
+            return redirect('login')
+    else:
+        form = UserCreationForm()
+    return render(request, 'register.html', {'form':form})
 
 @login_required
 def edit_profile(request):
@@ -15,7 +26,7 @@ def edit_profile(request):
         form = ContractorProfileForm(instance=profile)
     return render(request, 'marketplace/edit_profile.html', {'form':form})
 
-@login_required
+#@login_required
 def profile_detail(request, pk):
     profile = get_object_or_404(ContractorProfile, pk=pk)
     return render(request, 'marketplace/profile_detail.html', {'profile':profile})

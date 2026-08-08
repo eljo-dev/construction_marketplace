@@ -1,6 +1,22 @@
-<h1>User Profile</h1>
-<p>{{profile.company_name}}</p>
-<p>{{profile.location}}</p>
-<p>{{profile.years_of_experience}}</p>
-<p>{{profile.about}}</p>
-<a href="{% url 'edit_profile' %}">Edit Profile</a>
+{% extends 'base.html' %}
+{% block title %}
+    {{ contractor.company_name }} | Contractor Marketplace
+{% endblock %}
+
+{% block content %}
+<div class="card shadow-sm p-4 mx-auto my-4" style="max-width: 800px;">
+
+<div class="profile-container">
+    <a href="{% url 'contractor_list' %}"class="text-decoration-none mb-3 d-inline-block">&larr; Back to All Contractors</a>
+
+    <h1>{{ profile.company_name }}</h1>
+
+    <div class="mb-3">
+        <p><strong>Location:</strong> {{ profile.location }}</p>
+        <p><strong>Experience:</strong> {{ profile.years_of_experience }} years</p>
+        <p><strong>About:</strong> {{ profile.about }}</p>
+    </div>
+
+    <a href="{% url 'edit_profile' %}"class="btn btn-outline-primary w-100">Edit Profile</a>
+</div>
+{% endblock %}
