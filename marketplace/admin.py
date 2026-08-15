@@ -1,4 +1,4 @@
 from django.contrib import admin
-from .models import ContractorProfile
+from .models import HardwareStore
 
-admin.site.register(ContractorProfile)
+admin.site.register(HardwareStore)

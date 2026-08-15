@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+{% block title %}
+    Manage Inventory
+{% endblock %}
+{% block content %}
+<a href="{% url 'add_inventory_item' %}">
+  <button type="button">+ Add New Item</button>
+</a>
+<table border = '1'>
+<tr>
+    <td> ProductName </td> <td> Category </td> <td> Unit </td> <td> Price(KES)</td> <td>Status</td>
+</tr>
+{% for item in items %}
+<tr>
+    <td>{{item.product.name}}</td>
+    <td>{{item.product.category}}</td>
+    <td>{{item.product.unit}}</td>
+    <td>{{item.price}}</td>
+    <td>{% if item.is_available %} In Stock {% else %} Out of Stock {% endif %}</td>
+</tr>
+{% empty %}
+<tr>
+    <td colspan="5">No inventory items found. Click '+ Add New Item' above to list your first product.</td>
+</tr>
+{% endfor %}
+</table>
+{% endblock %}
