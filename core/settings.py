@@ -117,6 +117,6 @@ USE_TZ = True
 
 STATIC_URL = 'static/'
 AUTH_USER_MODEL = 'marketplace.User'
-LOGIN_REDIRECT_URL = 'contractor_list'
+LOGIN_REDIRECT_URL = 'manage_inventory'
 LOGOUT_REDIRECT_URL = 'login'
 LOGIN_URL ='login'

@@ -3,6 +3,7 @@ from .models import HardwareStore, StoreInventory, Product
 from .forms import HardwareStoreForm, StoreInventoryForm, ProductForm, CustomUserCreationForm
 from django.contrib.auth.decorators import login_required
 from django.contrib import messages
+from django.db.models import Q
 
 def register(request):
     if request.method == 'POST':
@@ -80,6 +81,19 @@ def delete_invetory_item(request, pk):
         return render(request, 'marketplace/confirm_delete.html', {'item':item})
 
 def product_catalog(request):
-    inventory_items = StoreInventory.objects.all().select_related('store', 'product')
-    context = {'inventory_items': inventory_items}
+    query = request.GET.get('q', '').strip()
+    selected_category = request.GET.get('category', '').strip()
+    items = StoreInventory.objects.select_related('store', 'product').order_by('price')
+    categories = Product.objects.values_list('category', flat=True).distinct()
+    if query:
+        items = items.filter(Q(product__name__icontains=query) | Q(product__description__icontains=query))
+    if selected_category:
+        items = items.filter(product__category = selected_category)
+    context = {'items':items, 'categories':categories, 'query':query, 'selected_category':selected_category}
     return render(request, 'marketplace/product_catalog.html', context)
+
+def store_detail(request, store_id):
+    store = get_object_or_404(HardwareStore, id=store_id)
+    inventory_items = StoreInventory.objects.filter(store=store).select_related('product')
+    context = {'store':store, 'inventory_items':inventory_items}
+    return render(request, 'marketplace/store_detail.html', context)

@@ -7,17 +7,25 @@
   <button type="button">+ Add New Item</button>
 </a>
 <table border = '1'>
-<tr>
-    <td> ProductName </td> <td> Category </td> <td> Unit </td> <td> Price(KES)</td> <td>Status</td>
-</tr>
-{% for item in items %}
-<tr>
-    <td>{{item.product.name}}</td>
-    <td>{{item.product.category}}</td>
-    <td>{{item.product.unit}}</td>
-    <td>{{item.price}}</td>
-    <td>{% if item.is_available %} In Stock {% else %} Out of Stock {% endif %}</td>
-</tr>
+    <thead>
+        <tr>
+            <th> ProductName </th> <th> Category </th> <th> Unit </th> <th> Price(KES)</th> <th>Status</th> <th>Actions</th>
+        </tr>
+    </thead>
+<tbody>
+    {% for item in items %}
+    <tr>
+        <td>{{item.product.name}}</td>
+        <td>{{item.product.category}}</td>
+        <td>{{item.product.unit}}</td>
+        <td>{{item.price}}</td>
+        <td>{% if item.is_available %} In Stock {% else %} Out of Stock {% endif %}</td>
+        <td>
+            <a href="{% url 'edit_inventory_item' item.id %}" class="btn btn-sm btn-primary">Edit</a>
+            <a href="{% url 'delete_inventory_item' item.id %}" class="btn btn-sm btn-danger">Delete</a>
+        </td>
+    </tr>
+</tbody>
 {% empty %}
 <tr>
     <td colspan="5">No inventory items found. Click '+ Add New Item' above to list your first product.</td>
