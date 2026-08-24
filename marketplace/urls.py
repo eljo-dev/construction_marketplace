@@ -1,4 +1,4 @@
-from django.urls import path
+from django.urls import path, include
 from .views import edit_profile, profile_detail, hardware_list, manage_inventory, add_inventory_item, edit_inventory_item, delete_invetory_item, product_catalog, store_detail
 from . import views
 from django.contrib.auth import views as auth_views

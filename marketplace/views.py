@@ -84,9 +84,9 @@ def product_catalog(request):
     query = request.GET.get('q', '').strip()
     selected_category = request.GET.get('category', '').strip()
     items = StoreInventory.objects.select_related('store', 'product').order_by('price')
-    categories = Product.objects.values_list('category', flat=True).distinct()
     if query:
-        items = items.filter(Q(product__name__icontains=query) | Q(product__description__icontains=query))
+        items = items.filter (Q(product__name__icontains=query))
+    categories = items.values_list('product__category', flat=True).distinct()
     if selected_category:
         items = items.filter(product__category = selected_category)
     context = {'items':items, 'categories':categories, 'query':query, 'selected_category':selected_category}
