@@ -63,12 +63,12 @@
         <div class="card-body d-flex flex-column justify-content-between">
             <div>
             <h5 class="card-title">{{ item.product.name }}</h5>
-            <p class="card-text mb-1"><strong>Store:</strong><a href="{% url 'store_detail' item.store.id %}">{{ item.store.hardware_shop|default:"Unknown Store" }}</a></p>
+            <p class="card-text mb-1"><strong>Store:</strong><a href="{% url 'store_detail' item.store.hardware_shop %}">{{ item.store.hardware_shop|default:"Unknown Store" }}</a></p>
             <p class="card-text text-muted mb-1">Category: {{ item.product.category }}</p>
             <p class="card-text text-muted mb-1">Unit: {{ item.product.unit }}</p>
             <p class="card-text mt-2"><strong>Price: Ksh {{ item.price }}</strong></p>
             </div>
-            <a href="{% url 'store_detail' item.store.id %}" class="btn btn-outline-primary w-100 mt-3">Visit Store & Buy</a>
+            <a href="{% url 'store_detail' item.store.hardware_shop|default:'uknown' %}" class="btn btn-outline-primary w-100 mt-3">Visit Store & Buy</a>
         </div>
         </div>
         </div>

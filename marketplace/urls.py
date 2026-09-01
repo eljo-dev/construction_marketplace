@@ -15,5 +15,5 @@ urlpatterns = [
     path('inventory/edit/<int:pk>/', edit_inventory_item, name='edit_inventory_item'),
     path('inventory/delete/<int:pk>/', delete_invetory_item, name='delete_inventory_item'),
     path('catalog/', product_catalog, name='product_catalog'),
-    path('store/<int:store_id>/', store_detail, name='store_detail')
+    path('store/<str:store_name>/', store_detail, name='store_detail')
     ]

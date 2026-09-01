@@ -1,35 +1,55 @@
 {% extends 'base.html' %}
+
 {% block title %}
     Manage Inventory
 {% endblock %}
+
 {% block content %}
-<a href="{% url 'add_inventory_item' %}">
-  <button type="button">+ Add New Item</button>
-</a>
-<table border = '1'>
-    <thead>
-        <tr>
-            <th> ProductName </th> <th> Category </th> <th> Unit </th> <th> Price(KES)</th> <th>Status</th> <th>Actions</th>
-        </tr>
-    </thead>
-<tbody>
-    {% for item in items %}
-    <tr>
-        <td>{{item.product.name}}</td>
-        <td>{{item.product.category}}</td>
-        <td>{{item.product.unit}}</td>
-        <td>{{item.price}}</td>
-        <td>{% if item.is_available %} In Stock {% else %} Out of Stock {% endif %}</td>
-        <td>
-            <a href="{% url 'edit_inventory_item' item.id %}" class="btn btn-sm btn-primary">Edit</a>
-            <a href="{% url 'delete_inventory_item' item.id %}" class="btn btn-sm btn-danger">Delete</a>
-        </td>
-    </tr>
-</tbody>
-{% empty %}
-<tr>
-    <td colspan="5">No inventory items found. Click '+ Add New Item' above to list your first product.</td>
-</tr>
-{% endfor %}
-</table>
+<div class="container py-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="fw-bold m-0">Manage Inventory</h2>
+        <a href="{% url 'add_inventory_item' %}" class="btn btn-primary fw-semibold">+ Add New Item</a>
+    </div>
+    <div class="card shadow-sm border-0 rounded-3 overflow-hidden">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead class="table-light">
+                    <tr>
+                        <th scope="col" class="py-3 px-4">Product Name</th>
+                        <th scope="col" class="py-3 px-4">Category</th>
+                        <th scope="col" class="py-3 px-4">Unit</th>
+                        <th scope="col" class="py-3 px-4">Price (KES)</th>
+                        <th scope="col" class="py-3 px-4">Status</th>
+                        <th scope="col" class="py-3 px-4 text-end">Actions</th> 
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for item in items %}
+                    <tr>
+                        <td class="px-4 fw-semibold">{{item.product.name}}</td>
+                        <td class="px-4">{{item.product.category}}</td>
+                        <td class="px-4">{{item.product.unit}}</td>
+                        <td class="px-4">{{item.price}}</td>
+                        <td class="px-4">
+                            {% if item.is_available %}
+                               <span class="badge bg-success">In Stock</span>
+                            {% else %}
+                                <span class="badge bg-danger">Out of Stock</span>
+                            {% endif %}
+                        </td>
+                        <td class="px-4 text-end">
+                            <a href="{% url 'edit_inventory_item' item.id %}" class="btn btn-sm btn-primary">Edit</a>
+                            <a href="{% url 'delete_inventory_item' item.id %}" class="btn btn-sm btn-danger">Delete</a>
+                        </td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="6" class="text-center py-5 text-muted">No inventory items found. Click '+ Add New Item' above to list your first product.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
 {% endblock %}

@@ -1,6 +1,37 @@
-<h2>Edit Contractor Profile</h2>
-<form method="POST">
-    {% csrf_token %}
-    {{form.as_p}}
-    <button type="submit">Save Profile</button>
-</form>
+{% extends 'base.html' %}
+
+{% block title %}
+    Edit Contractor Profile
+{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6 col-lg-5">
+            <div class="card shadow-sm border-0 rounded-3">
+                <div class="card-body p-4">
+                    <h3 class="fw-bold mb-4 text-center">Edit Profile</h3>
+                    <form method="POST">
+                        {% csrf_token %}
+                        <div class="mb-3">
+                            <label for="id_hardware_shop" class="form-label fw-semibold">Hardware shop</label>
+                            <input type="text" name="hardware_shop" id="id_hardware_shop" class="form-control" value="{{ form.hardware_shop.value|default:'' }}" placeholder="Enter shop name">
+                        </div>
+                        <div class="mb-3">
+                            <label for="id_location" class="form-label fw-semibold">Location</label>
+                            <input type="text" name="location" id="id_location" class="form-control" value="{{ form.location.value|default:'' }}" placeholder="Enter location">
+                        </div>
+                        <div class="mb-4">
+                            <label for="id_phone_number" class="form-label fw-semibold">Phone number</label>
+                            <input type="text" name="phone_number" id="id_phone_number" class="form-control" value="{{ form.phone_number.value|default:'' }}" placeholder="Enter phone number">
+                        </div>
+                        <div class="d-grid gap-2">
+                            <button type="submit" class="btn btn-primary fw-semibold py-2">Save Profile</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
